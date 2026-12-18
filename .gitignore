@@ -1,0 +1,4 @@
+# Local Claude Code skills and settings (not part of the website)
+.claude/
+Thumbs.db
+.DS_Store
