@@ -8,7 +8,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
@@ -147,3 +147,95 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
   .panel{position:relative;top:auto;transform:none!important}
   .photo-card{transform:none}
 }
+
+/* =====================================================
+   Motion pass v2 — matched to the reference video
+   ===================================================== */
+.nav{position:relative;overflow:hidden}
+.progress{position:absolute;left:18px;right:18px;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform-origin:left;transform:scaleX(0)}
+
+/* Hero: heavy condensed uppercase, glowing stage */
+.hero h1{font-family:"Archivo",var(--display);font-stretch:72%;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.92;font-size:clamp(64px,11vw,150px)}
+.hero h1 .line{display:block}
+.photo-card{transform:var(--tilt,rotateY(-8deg) rotateX(4deg));position:relative;z-index:1}
+.chip-float{z-index:2}
+.platform{position:absolute;left:-12%;right:-12%;bottom:-46px;height:90px;border-radius:50%;z-index:0;
+  background:radial-gradient(ellipse at center,rgba(99,102,241,.85),rgba(79,70,229,.35) 45%,transparent 70%);filter:blur(6px)}
+.platform::after{content:"";position:absolute;left:14%;right:14%;top:42%;height:14px;border-radius:50%;
+  background:repeating-linear-gradient(180deg,rgba(165,180,252,.9) 0 2px,transparent 2px 5px);filter:blur(.4px);opacity:.8}
+
+/* Cursor ring */
+.cursor{position:fixed;left:-17px;top:-17px;width:34px;height:34px;border:1.5px solid rgba(255,255,255,.6);border-radius:50%;
+  pointer-events:none;z-index:100;opacity:0;transition:opacity .3s,width .3s var(--ease),height .3s var(--ease),left .3s var(--ease),top .3s var(--ease),background .3s}
+.cursor.on{opacity:1}
+.cursor.hover{width:56px;height:56px;left:-28px;top:-28px;background:rgba(139,123,255,.15);border-color:var(--accent)}
+
+/* Stats */
+.stats{list-style:none;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.stats li{border-top:1px solid var(--line);padding-top:18px}
+.stats b{display:block;font:800 clamp(40px,5vw,64px)/1 "Archivo",var(--display);font-stretch:80%;
+  background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{display:block;margin-top:8px;color:var(--muted);font-size:14px}
+
+/* Folders: brighter glow on hover */
+.folders{perspective:900px}
+.folder:hover .f-front,.folder:focus-visible .f-front{box-shadow:0 20px 50px color-mix(in srgb,var(--g2) 55%,transparent)}
+
+/* Panels: near full-screen, stacked under the nav */
+.stack{max-width:none;padding:0 12px 60px}
+.panel{top:12px;min-height:calc(100vh - 24px);margin-bottom:0;border-radius:32px;display:flex;flex-direction:column;
+  padding:clamp(80px,9vh,104px) clamp(24px,5vw,72px) clamp(24px,3vh,40px)}
+.panel + .panel{margin-top:6vh}
+.panel-head{align-items:baseline}
+.num{opacity:.6}
+.opener{margin-top:14px}
+.highlights{margin-top:18px;gap:12px}
+.highlights li{padding:12px 16px;font-size:14px;background:rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.panel .carousel{margin-top:auto;padding-top:18px}
+
+/* Carousel: centre card in focus, neighbours shrink and fade */
+.track{padding:6px calc(50% - min(170px,40vw));scroll-snap-type:x mandatory;cursor:grab}
+.track.drag{cursor:grabbing;scroll-snap-type:none}
+.card{flex:0 0 min(340px,80vw);scroll-snap-align:center;background:rgba(255,255,255,.92);color:#16161f;border:0;
+  transform:scale(calc(1 - var(--d,0) * .14));opacity:calc(1 - var(--d,0) * .45);transition:transform .25s linear,opacity .25s linear;
+  box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.card img{aspect-ratio:16/10;pointer-events:none}
+.card p{opacity:.7}
+.c-ctrl{justify-content:center;position:relative}
+.c-ctrl .count{position:absolute;right:0}
+.dots{display:flex;gap:6px;margin:0 10px;order:1}
+.c-ctrl .next{order:2}
+.dots i{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.4);transition:width .35s var(--ease),background .35s}
+.dots i.on{width:22px;background:#fff}
+
+/* Contact */
+.contact .eyebrow{margin-bottom:10px}
+
+/* GSAP drives panel transforms now; JS sets .motion on <html> */
+.motion .panel{will-change:transform,filter}
+
+@media (max-height:760px) and (min-width:601px){
+  .panel{position:relative;top:auto}
+}
+@media (max-width:1000px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  .panel{position:relative;top:auto;min-height:0;padding:28px 18px;margin:0 0 14px}
+  .panel + .panel{margin-top:0}
+  .c-ctrl .count{position:static}
+  .platform{bottom:-34px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cursor{display:none}
+  .card{transform:none;opacity:1}
+}
+
+/* Recruiter / SEO pass */
+.hero h1 .eyebrow{display:block;font:500 14px/1.5 var(--font);font-stretch:100%;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 18px}
+.open-to{display:flex;gap:10px;align-items:flex-start;max-width:560px;margin:18px 0 0;padding:12px 16px;border-radius:14px;
+  background:rgba(139,123,255,.08);border:1px solid rgba(139,123,255,.25);font-size:14px;line-height:1.55;color:#d4d4e4}
+.open-to strong{color:var(--text)}
+.open-to .dot{flex:0 0 8px;height:8px;margin-top:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.18)}
+.tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.2);
+  font-size:12px;font-weight:600;letter-spacing:.02em;vertical-align:2px}
