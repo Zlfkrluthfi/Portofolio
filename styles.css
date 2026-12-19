@@ -239,3 +239,65 @@ h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
 .open-to .dot{flex:0 0 8px;height:8px;margin-top:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.18)}
 .tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.2);
   font-size:12px;font-weight:600;letter-spacing:.02em;vertical-align:2px}
+
+/* Video cards + award */
+.card-video{position:relative}
+.card-video video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#000}
+.card.vertical{flex-basis:min(210px,60vw)}
+.card.vertical video{aspect-ratio:9/16;max-height:min(373px,52vh)}
+.v-sound{position:absolute;top:10px;right:10px;border:0;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;width:36px;height:36px;cursor:pointer;font-size:16px}
+.v-full{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.65);color:#fff;font:600 13px var(--font);padding:7px 12px;border-radius:99px;text-decoration:none}
+.v-full:hover,.v-sound:hover{background:#000}
+.award{display:inline-block;margin:8px 0 0;padding:6px 14px;border-radius:99px;background:linear-gradient(90deg,#fde68a,#f59e0b);color:#3b2300;font:700 14px var(--font);box-shadow:0 6px 24px rgba(245,158,11,.35)}
+
+/* Lenis */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* Uniform frames: pictures zoom to fill (click to see whole picture) */
+.card.vertical{flex-basis:min(210px,60vw)}
+.card img{aspect-ratio:16/10;object-fit:cover;object-position:center 30%}
+.card img{cursor:zoom-in}
+/* Full-size viewer */
+.lb{position:fixed;inset:0;z-index:200;background:rgba(6,6,12,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:4vh 4vw;opacity:0;transition:opacity .25s}
+.lb.on{opacity:1}
+.lb img{max-width:92vw;max-height:80vh;object-fit:contain;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb p{color:#ddd;margin:0;text-align:center;max-width:70ch}
+.lb button{position:absolute;top:18px;right:22px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:20px;cursor:pointer}
+
+/* 3D hero portrait (Gemini render): frameless, glowing, tilts with the mouse */
+.photo-card{background:#110f1c;box-shadow:0 50px 90px rgba(0,0,0,.6),0 0 0 1px rgba(167,139,250,.25),0 0 80px rgba(139,92,246,.35)}
+.photo-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(120deg,rgba(255,255,255,.14),transparent 35%,transparent 70%,rgba(236,72,153,.18));mix-blend-mode:screen}
+.hero-visual::before{content:"";position:absolute;inset:8% -10% 10%;border-radius:50%;z-index:0;filter:blur(60px);
+  background:radial-gradient(circle at 50% 40%,rgba(139,92,246,.55),rgba(236,72,153,.25) 45%,transparent 70%)}
+
+/* Hero v3: 3D character in front of a glowing tilted panel */
+.hero-visual{width:min(440px,100%);padding-top:8%}
+.hero-visual .photo-card{position:relative;aspect-ratio:4/5;border-radius:34px;overflow:hidden;z-index:1;
+  background:linear-gradient(160deg,#4f46e5 0%,#7c3aed 45%,#1e1b4b 100%);
+  box-shadow:0 0 0 1.5px rgba(165,180,252,.7),0 0 40px rgba(99,102,241,.75),0 0 120px rgba(139,92,246,.45),0 50px 90px rgba(0,0,0,.55)}
+.hero-visual .photo-card::after{content:none}
+.photo-card .grid{position:absolute;inset:0;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px);
+  background-size:34px 34px;mask-image:linear-gradient(180deg,transparent,#000 40%,#000)}
+.photo-card .scan{position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(0deg,rgba(236,72,153,.45),transparent)}
+.char{position:absolute;z-index:2;left:50%;bottom:0;height:104%;width:auto;max-width:none;transform:translateX(-50%);
+  filter:drop-shadow(0 30px 40px rgba(0,0,0,.45)) drop-shadow(0 0 22px rgba(167,139,250,.35));pointer-events:none}
+.chip-float{z-index:3;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;font-size:12px;line-height:1.25;
+  background:rgba(20,18,40,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(165,180,252,.45);box-shadow:0 0 18px rgba(99,102,241,.45),0 12px 30px rgba(0,0,0,.4);color:#cfd0e6}
+.chip-float i{font-style:normal;font-size:18px;width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,#6366f1,#a855f7)}
+.chip-float b{display:block;color:#fff;font-size:13px}
+.chip-float.c1{top:14%;left:-16%}.chip-float.c2{top:6%;right:-14%;left:auto}
+.chip-float.c3{bottom:20%;left:-20%;top:auto}.chip-float.c4{bottom:8%;right:-16%;left:auto;top:auto}
+@media (max-width:900px){.chip-float.c1,.chip-float.c3{left:-4%}.chip-float.c2,.chip-float.c4{right:-4%}}
+@media (max-width:600px){.hero-visual{width:min(320px,86vw)}.chip-float{padding:7px 10px;font-size:11px}.chip-float i{width:26px;height:26px;font-size:14px}}
+.char{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 99%);mask-image:linear-gradient(180deg,#000 82%,transparent 99%)}
+
+/* Certificates with pictures */
+.certs li.cert{flex-wrap:wrap}
+.cert-pics{flex-basis:100%;display:flex;gap:10px;margin-top:10px}
+.cert-pics img{width:150px;aspect-ratio:1.41;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;transition:transform .3s var(--ease),box-shadow .3s}
+.cert-pics img:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.4)}

@@ -12,7 +12,8 @@
   // ---------- Smooth scroll ----------
   let lenis = null;
   if (motion && window.Lenis) {
-    lenis = new Lenis({ duration: 1.15, easing: t => 1 - Math.pow(1 - t, 4), smoothWheel: true });
+    document.documentElement.style.scrollBehavior = 'auto'; // native smooth scroll fights Lenis
+    lenis = new Lenis({ lerp: 0.14, wheelMultiplier: 1, touchMultiplier: 1.2, smoothWheel: true, syncTouch: false });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -163,4 +164,48 @@
   });
 
   addEventListener('load', () => hasGsap && ScrollTrigger.refresh());
+})();
+
+// Video cards: play muted while visible, sound toggle
+(() => {
+  const vids = document.querySelectorAll('.card-video video');
+  if (!vids.length) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting && e.intersectionRatio > .6 && !reduce) v.play().catch(() => {});
+    else v.pause();
+  }), { threshold: [0, .6, 1] });
+  vids.forEach(v => io.observe(v));
+  document.querySelectorAll('.v-sound').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    const v = b.parentElement.querySelector('video');
+    v.muted = !v.muted; b.textContent = v.muted ? '🔇' : '🔊';
+    b.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
+    if (!v.muted) v.play().catch(() => {});
+  }));
+})();
+
+// Click a card picture to view it full size
+(() => {
+  let down = null;
+  document.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
+  document.addEventListener('click', e => {
+    const pic = e.target.closest('.cert-pics img');
+    const card = pic ? pic.closest('li') : e.target.closest('.card');
+    if (!card || (!pic && e.target.closest('a,button,video'))) return;
+    const img = pic || card.querySelector('img');
+    if (!img || (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6)) return;
+    const cap = card.querySelector('figcaption') || (pic && { children: [...card.querySelectorAll(':scope > span, :scope > em')] });
+    const lb = document.createElement('div');
+    lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', img.alt);
+    lb.innerHTML = `<button type="button" aria-label="Close">✕</button><img src="${img.currentSrc || img.src}" alt="${img.alt.replace(/"/g, '&quot;')}"><p>${cap ? [...cap.children].map(n => n.textContent.trim()).join(' · ') : ''}</p>`;
+    const prev = document.activeElement;
+    const close = () => { lb.classList.remove('on'); setTimeout(() => lb.remove(), 250); document.removeEventListener('keydown', key); window.lenis && lenis.start(); prev && prev.focus && prev.focus(); };
+    const key = ev => { if (ev.key === 'Escape') close(); };
+    lb.addEventListener('click', ev => { if (ev.target !== lb.querySelector('img')) close(); });
+    document.addEventListener('keydown', key);
+    document.body.appendChild(lb); requestAnimationFrame(() => lb.classList.add('on'));
+    lb.querySelector('button').focus();
+  });
 })();
