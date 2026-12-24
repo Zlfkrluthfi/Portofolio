@@ -301,3 +301,6 @@ html.lenis,html.lenis body{height:auto}
 .cert-pics{flex-basis:100%;display:flex;gap:10px;margin-top:10px}
 .cert-pics img{width:150px;aspect-ratio:1.41;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;transition:transform .3s var(--ease),box-shadow .3s}
 .cert-pics img:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+
+/* Cards that open an article or report */
+.card-link{position:relative}

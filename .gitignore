@@ -4,3 +4,6 @@ Thumbs.db
 .DS_Store
 review/
 videos/originals/
+
+# Full-size original; the site uses the smaller copy in files/
+/catahu-2023-kpa.pdf
