@@ -209,3 +209,27 @@
     lb.querySelector('button').focus();
   });
 })();
+
+// Moving tool rows: repeat each list until it fills the screen, then slide by exactly one list width.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const SPEED = 38; // pixels per second
+  document.querySelectorAll('.tool-row').forEach(row => {
+    const list = row.querySelector('.tools');
+    const items = [...list.children];
+    const build = () => {
+      list.querySelectorAll('[aria-hidden]').forEach(c => c.remove());
+      row.classList.add('run');
+      const w = items.reduce((sum, li) => sum + li.getBoundingClientRect().width + 12, 0);
+      if (!w) return;
+      for (let i = Math.ceil(row.clientWidth / w); i > 0; i--) {
+        items.forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); list.append(c); });
+      }
+      list.style.setProperty('--w', w + 'px');
+      list.style.setProperty('--dur', (w / SPEED).toFixed(1) + 's');
+    };
+    let width = 0;
+    new ResizeObserver(() => { if (row.clientWidth !== width) { width = row.clientWidth; build(); } }).observe(row);
+    if (document.fonts) document.fonts.ready.then(build);
+  });
+})();

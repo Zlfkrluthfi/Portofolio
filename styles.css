@@ -310,3 +310,14 @@ html.lenis,html.lenis body{height:auto}
 .f-front b{margin:0 0 5px 3px;line-height:1}
 .f-logo{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:8px;padding:7px 9px}
 .f-logo img{display:block;width:100%;height:100%;object-fit:contain}
+
+/* Tools: two moving rows. Without JS or with reduced motion they stay as static, wrapped pills. */
+.tool-rows{display:grid;gap:12px}
+.tools .ti{background:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
+.tools .ti img{width:22px;height:22px;object-fit:contain;display:block}
+.tool-row.run{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.tool-row.run .tools{flex-wrap:nowrap;gap:0;width:max-content;animation:tools-slide var(--dur,40s) linear infinite}
+.tool-row.run .tools li{margin-right:12px;white-space:nowrap;flex:none}
+.tool-row.to-right .tools{animation-direction:reverse!important}
+.tool-row.run:hover .tools{animation-play-state:paused}
+@keyframes tools-slide{to{transform:translate3d(calc(var(--w)*-1),0,0)}}

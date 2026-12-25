@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=14">
+<link rel="stylesheet" href="styles.css?v=15">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -118,21 +118,25 @@
     <li>Design &amp; video</li>
   </ol>
   <h3 class="tools-h">Tools I work with</h3>
-  <ul class="tools" data-reveal="children">
-    <li><span class="ti" style="--c:#d97757">C</span>Claude</li>
-    <li><span class="ti" style="--c:#10a37f">G</span>ChatGPT</li>
-    <li><span class="ti" style="--c:#4c8bf5">G</span>Gemini</li>
-    <li><span class="ti" style="--c:#ff9a00">Ai</span>Adobe Illustrator</li>
-    <li><span class="ti" style="--c:#31a8ff">Ps</span>Adobe Photoshop</li>
-    <li><span class="ti" style="--c:#00c4cc">C</span>Canva</li>
-    <li><span class="ti" style="--c:#e6e6e6">Cc</span>CapCut</li>
-    <li><span class="ti" style="--c:#0866ff">M</span>Meta Business Suite</li>
-    <li><span class="ti" style="--c:#0a66c2">in</span>LinkedIn Analytics</li>
-    <li><span class="ti" style="--c:#e42527">Z</span>Zoho Campaigns</li>
-    <li><span class="ti" style="--c:#e42527">Z</span>Zoho CRM</li>
-    <li><span class="ti" style="--c:#bbbbbb">N</span>Notion</li>
-    <li><span class="ti" style="--c:#34a853">G</span>Google Workspace</li>
-  </ul>
+  <div class="tool-rows" data-reveal>
+    <div class="tool-row to-right"><ul class="tools">
+      <li><span class="ti"><img src="images/tools/claude.svg" alt="" width="22" height="22"></span>Claude</li>
+      <li><span class="ti"><img src="images/tools/illustrator.svg" alt="" width="22" height="22"></span>Adobe Illustrator</li>
+      <li><span class="ti"><img src="images/tools/meta.svg" alt="" width="22" height="22"></span>Meta Business Suite</li>
+      <li><span class="ti"><img src="images/tools/canva.svg" alt="" width="22" height="22"></span>Canva</li>
+      <li><span class="ti"><img src="images/tools/zoho-crm.webp" alt="" width="22" height="22"></span>Zoho CRM</li>
+      <li><span class="ti"><img src="images/tools/notion.svg" alt="" width="22" height="22"></span>Notion</li>
+      <li><span class="ti"><img src="images/tools/gemini.svg" alt="" width="22" height="22"></span>Gemini</li>
+    </ul></div>
+    <div class="tool-row to-left"><ul class="tools">
+      <li><span class="ti"><img src="images/tools/chatgpt.svg" alt="" width="22" height="22"></span>ChatGPT</li>
+      <li><span class="ti"><img src="images/tools/photoshop.svg" alt="" width="22" height="22"></span>Adobe Photoshop</li>
+      <li><span class="ti"><img src="images/tools/linkedin.svg" alt="" width="22" height="22"></span>LinkedIn Analytics</li>
+      <li><span class="ti"><img src="images/tools/capcut.svg" alt="" width="22" height="22"></span>CapCut</li>
+      <li><span class="ti"><img src="images/tools/zoho-campaigns.webp" alt="" width="22" height="22"></span>Zoho Campaigns</li>
+      <li><span class="ti"><img src="images/tools/google.svg" alt="" width="22" height="22"></span>Google Workspace</li>
+    </ul></div>
+  </div>
 </section>
 
 <!-- ============ FOLDERS ============ -->
@@ -394,6 +398,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="main.js?v=6" defer></script>
+<script src="main.js?v=7" defer></script>
 </body>
 </html>
